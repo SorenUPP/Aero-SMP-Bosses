@@ -2,6 +2,7 @@ package com.example.aerosmpbosses;
 
 import com.example.aerosmpbosses.harrow.registry.HarrowRegistry;
 import com.example.aerosmpbosses.shared.registry.ModRegistries;
+import com.example.aerosmpbosses.snowman.registry.SnowmanRegistry;
 import com.example.aerosmpbosses.spiderqueen.registry.SpiderQueenRegistry;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -21,16 +22,19 @@ public class AeroSmpBosses {
     public AeroSmpBosses(IEventBus modEventBus, ModContainer modContainer) {
         HarrowRegistry.init();
         SpiderQueenRegistry.init();
+        SnowmanRegistry.init();
         ModRegistries.ENTITY_TYPES.register(modEventBus);
         ModRegistries.ITEMS.register(modEventBus);
         ModRegistries.PARTICLES.register(modEventBus);
 
         modEventBus.addListener(HarrowRegistry::attributes);
         modEventBus.addListener(SpiderQueenRegistry::attributes);
+        modEventBus.addListener(SnowmanRegistry::attributes);
         modEventBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
                 HarrowRegistry.spawnEggs(event);
                 SpiderQueenRegistry.spawnEggs(event);
+                SnowmanRegistry.spawnEggs(event);
             }
         });
         LOGGER.info("{} loaded", MODID);

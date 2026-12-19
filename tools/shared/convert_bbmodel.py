@@ -28,8 +28,14 @@ PIVOTS = {"body": (0, 25, -1.5), "head": (0, 49, -2.5), "right_arm": (11, 46, -1
 # Models whose group names are the animated parts and whose group origins are their joints
 JOINTED = ("webshot", "webwrap")
 
+# Models with their own groups and joints: group name -> part, and the joint of each part
+OWN_PARTS = {"evilsnowman": (
+    {"head": "head", "left_hand": "left_arm", "right_hand": "right_arm", "body": "body", "body_bottom": "base"},
+    {"head": (0, 20, 0), "body": (0, 11, 0), "base": (0, 0, 0), "left_arm": (-4, 17.75, 0),
+     "right_arm": (4, 17.75, 0)})}
+
 # Models drawn as painted, with no glowing eyes
-NO_GLOW = ("evilpumpkingolem",)
+NO_GLOW = ("evilpumpkingolem", "evilsnowman")
 
 
 def read_png(data):
@@ -138,7 +144,9 @@ def main(source, name):
         for row in range(h):
             atlas[y + row][x:x + w] = rows[row]
 
-    if name in JOINTED:
+    if name in OWN_PARTS:
+        names, pivots = OWN_PARTS[name]
+    elif name in JOINTED:
         pivots = {g["name"]: g["origin"] for g in groups.values()}
         names = {part: part for part in pivots}
     else:
