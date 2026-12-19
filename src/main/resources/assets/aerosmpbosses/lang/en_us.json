@@ -1,0 +1,11 @@
+{
+  "entity.aerosmpbosses.chained_golem": "Harrow, Disciple of Glacier",
+  "entity.aerosmpbosses.chained_golem.death_words": "Master, I disappointed you...",
+  "item.aerosmpbosses.chained_golem_spawn_egg": "Harrow Spawn Egg",
+  "entity.aerosmpbosses.spider_queen": "Spider Queen",
+  "entity.aerosmpbosses.spiderling": "Cave Spiderling",
+  "entity.aerosmpbosses.armored_spiderling": "Armored Spiderling",
+  "entity.aerosmpbosses.web_shot": "Web",
+  "entity.aerosmpbosses.web_wrap": "Web",
+  "item.aerosmpbosses.spider_queen_spawn_egg": "Spider Queen Spawn Egg"
+}
