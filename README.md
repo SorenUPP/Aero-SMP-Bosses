@@ -57,6 +57,7 @@ python tools/shared/convert_bbmodel.py models/harrow/evilpumpkingolem.bbmodel ev
 python tools/shared/convert_bbmodel.py models/spiderqueen/webshot.bbmodel webshot
 python tools/shared/convert_bbmodel.py models/spiderqueen/webwrap.bbmodel webwrap
 python tools/spiderqueen/make_skins.py
+python tools/spiderqueen/make_spider_bar.py
 ```
 
 ## License

@@ -3,6 +3,7 @@ package com.example.aerosmpbosses.spiderqueen.entity;
 import com.example.aerosmpbosses.spiderqueen.registry.SpiderQueenRegistry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -32,8 +33,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import javax.annotation.Nullable;
+
 /** The broodmother. She never bites: she spits web to pin her prey, and calls her young when she is hit. */
 public class SpiderQueen extends Monster {
+    /** Tag on the boss bar name that tells the client to draw the web bar. */
+    public static final String BAR = "aerosmpbosses:web_bar";
     private static final int HITS_PER_BROOD = 10;
     private static final int CAVE_YOUNG = 3;
     /** Ticks left of rearing up to spit, and of squatting to drop her young. Synced for the animation. */
@@ -43,7 +48,7 @@ public class SpiderQueen extends Monster {
             SynchedEntityData.defineId(SpiderQueen.class, EntityDataSerializers.INT);
 
     private final ServerBossEvent bossEvent =
-            new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+            new ServerBossEvent(barName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
 
     /** Hits taken towards the next brood. */
     private int hits;
@@ -79,6 +84,16 @@ public class SpiderQueen extends Monster {
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this, Spiderling.class));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    private Component barName() {
+        return this.getDisplayName().copy().withStyle(style -> style.withInsertion(BAR));
+    }
+
+    @Override
+    public void setCustomName(@Nullable Component name) {
+        super.setCustomName(name);
+        this.bossEvent.setName(this.barName());
     }
 
     public int aiming() {
@@ -173,6 +188,7 @@ public class SpiderQueen extends Monster {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.hits = tag.getInt("Hits");
+        this.bossEvent.setName(this.barName());
     }
 
     @Override

@@ -2,28 +2,17 @@ package com.example.aerosmpbosses.spiderqueen.client;
 
 import com.example.aerosmpbosses.spiderqueen.entity.SpiderQueen;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.resources.ResourceLocation;
 
-/** A spider's skin and eyes, drawn at twice a spider's size. */
+/** Her own model and skin, drawn half as big again as built. */
 public class SpiderQueenRenderer extends MobRenderer<SpiderQueen, SpiderQueenModel> {
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.withDefaultNamespace("textures/entity/spider/spider.png");
-    private static final RenderType EYES =
-            RenderType.eyes(ResourceLocation.withDefaultNamespace("textures/entity/spider_eyes.png"));
-    private static final float SIZE = 2.0F;
+    private static final ResourceLocation TEXTURE = Mesh.texture("spider_queen");
+    private static final float SIZE = 1.5F;
 
     public SpiderQueenRenderer(EntityRendererProvider.Context context) {
-        super(context, new SpiderQueenModel(), 0.8F * SIZE);
-        this.addLayer(new EyesLayer<>(this) {
-            @Override
-            public RenderType renderType() {
-                return EYES;
-            }
-        });
+        super(context, new SpiderQueenModel(), 1.6F);
     }
 
     @Override
